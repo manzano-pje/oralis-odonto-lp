@@ -7,7 +7,7 @@
   /* Degradê radial de estúdio igual à referência: ponto de luz azul-petróleo atrás da modelo e azul-marinho profundo nas bordas */
   background:var(--gradient-hero-studio);
   color: var(--color-text-inverse);
-  /* padding-top: clamp(2.5rem, 5vw, 4rem); */
+  padding-top: clamp(2.5rem, 5vw, 4rem);
   padding-bottom: 0; /* Zera o padding inferior para a foto encostar na barra de métricas */
   position: relative;
   overflow: hidden;
@@ -108,34 +108,204 @@
   letter-spacing: 0.04em;
 }
 
-/* Mobile: Imagem de Hero SEMPRE no topo antes do texto */
-@media (max-width: 900px) {
+
+/* ==========================================================================
+   2. TABLETS LANDSCAPE & NOTEBOOKS COMPACTOS (769px a 1024px)
+   ========================================================================== */
+@media (min-width: 769px) and (max-width: 1024px) {
   .hero {
-    padding-top: 1.75rem;
+    /* Compensa o Header fixo para não sobrepor o topo da foto nem o conteúdo */
+    
+    scroll-margin-top: var(--header-height, 76px);
+  }
+
+  .hero__grid {
+    /* Dá 62.5% ao texto e reduz a foto para 37.5%, evitando quebra da tag e dos botões */
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    margin: 0 1.5rem 0 2.25rem;
+    gap: 1.5rem;
+  }
+
+  .hero__content {
+    grid-column: 1;
+    padding-block: 2.25rem;
+    min-width: 0; /* Impede que o grid estoure horizontalmente */
+  }
+
+  .hero__eyebrow {
+    white-space: nowrap; /* Garante a tag em uma única linha */
+    letter-spacing: 0.11em; /* Ajuste sutil para caber com folga em 769px */
+    margin-bottom: 0.9rem;
+  }
+
+  .hero__title {
+    font-size: clamp(1.85rem, 3.1vw, 2.5rem);
+    margin-bottom: 1.1rem;
+  }
+
+  .hero__subtitle {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 1.65rem;
+  }
+
+  /* Mantém os dois botões obrigatoriamente na mesma linha */
+  .hero__actions {
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .hero__actions > * {
+    white-space: nowrap;
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+  }
+
+  /* Imagem mantida à direita, alinhada na base e afastada do Header */
+  .hero__visual {
+    grid-column: 2;
+    align-self: end;
+    padding-top: 1.25rem; /* Respiro extra entre o Header e o topo da foto */
+  }
+
+  .hero__image-frame {
+  
+    max-height: 460px;
+  }
+
+  .hero__image {
+    object-position: center 15%;
+  }
+
+  .hero__metrics {
+    padding: 1.5rem 1.75rem;
+    gap: 1rem;
+  }
+}
+
+
+/* Mobile: Imagem de Hero SEMPRE no topo antes do texto */
+/* ==========================================================================
+   3. TABLETS RETRATO & MOBILES GRANDES (481px a 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero {
+    /* Compensa a altura do Header fixo para não cortar o topo da foto */
+    padding-top: var(--header-height, 68px);
+    scroll-margin-top: var(--header-height, 68px);
   }
 
   .hero__grid {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    margin: 0;
+    gap: 0;
   }
 
-  
   .hero__visual {
-    grid-row: -1;
-    justify-content: center;
-  }
-
-  .hero__content {
-    grid-row: 2;
     grid-column: 1;
+    grid-row: 1;
+    width: 100%;
   }
 
   .hero__image-frame {
-    aspect-ratio: 4 / 3.4;
+    aspect-ratio: 16 / 11;
+    max-height: 400px;
+  }
+
+  .hero__image {
+    /* Garante que o rosto/cabeça nunca seja cortado no enquadramento mobile */
+    object-position: center 12%;
+  }
+
+  
+
+  .hero__content {
+    grid-column: 1;
+    grid-row: 2;
+    /* Puxa levemente o eyebrow para cima da borda esfumaçada da foto */
+    margin-top: -1.25rem;
+    position: relative;
+    z-index: 2;
+    padding: 0 1.5rem 2.25rem;
+  }
+
+  .hero__subtitle {
+    max-width: 100%;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero__actions {
+    flex-wrap: nowrap; /* Impede a quebra de linha precoce em 510px */
+    width: 100%;
+    gap: 0.6rem;
+  }
+
+  .hero__actions > * {
+    flex: 1 1 0; /* Divide o espaço igualmente e permite encolher */
+    min-width: 0; /* Evita estouro de largura no Flexbox */
+    padding-inline: 0.75rem; /* Reduz o respiro lateral para caber o texto */
+    font-size: 0.85rem; /* Ajuste leve na tipografia para não cortar palavras */
+    white-space: nowrap;
+    justify-content: center;
+  }
+  .hero__metrics {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 1.5rem;
+    gap: 1.25rem 1rem;
+  }
+}
+
+/* ==========================================================================
+   4. MOBILES PEQUENOS (≤ 480px - iPhone SE, Galaxy S, etc.)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .hero {
+    /* Caso o header encolha ligeiramente em telas muito pequenas */
+    padding-top: var(--header-height-mobile, 60px);
+  }
+
+  .hero__image-frame {
+    aspect-ratio: 4 / 3.2;
+    max-height: 300px;
+  }
+
+  .hero__content {
+    margin-top: -1rem;
+    padding: 0 1.25rem 2rem;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero__title {
+    font-size: 1.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero__subtitle {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .hero__actions > * {
+    width: 100%;
+    justify-content: center;
   }
 
   .hero__metrics {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
+    padding: 1.25rem 1rem;
+    gap: 1rem 0.75rem;
   }
+}
 }
