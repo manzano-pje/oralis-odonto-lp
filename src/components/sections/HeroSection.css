@@ -113,6 +113,10 @@
    2. TABLETS LANDSCAPE & NOTEBOOKS COMPACTOS (769px a 1024px)
    ========================================================================== */
 @media (min-width: 769px) and (max-width: 1024px) {
+    .reveal--visible{
+    padding:0;
+  }
+
   .hero {
     /* Compensa o Header fixo para não sobrepor o topo da foto nem o conteúdo */
     
@@ -189,7 +193,11 @@
 /* ==========================================================================
    3. TABLETS RETRATO & MOBILES GRANDES (481px a 768px)
    ========================================================================== */
-@media (max-width: 768px) {
+@media (min-width: 481px ) and (max-width: 768px) {
+    .reveal--visible{
+    padding:0;
+  }
+
   .hero {
     /* Zera o espaçamento duplicado. Se ainda colar no header, ajuste apenas este valor (ex: 1rem) */
     padding-top: 0;
@@ -226,7 +234,7 @@
     width: 100%;
     /* Libera a altura natural da foto para não cortar cabeça nem busto */
     aspect-ratio: auto;
-    max-height: 540px;
+    max-height: 430px;
     display: flex;
     justify-content: center;
   }
@@ -234,7 +242,7 @@
   .hero__image {
     width: 100%;
     height: auto;
-    max-height: 540px;
+    max-height: 430px;
     object-fit: cover;
     object-position: center top;
   }
@@ -319,29 +327,80 @@
    ========================================================================== */
 @media (min-width: 481px) and (max-width: 675px) {
 
-.hero__metrics {
-  grid-template-columns: repeat(2, 1fr);
+  .hero__metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-
     
 
 /* ==========================================================================
    4. MOBILES PEQUENOS (≤ 480px - iPhone SE, Galaxy S, etc.)
    ========================================================================== */
 @media (max-width: 480px) {
+  .reveal--visible{
+    padding:0;
+  }
+
   .hero {
     /* Caso o header encolha ligeiramente em telas muito pequenas */
-    padding-top: var(--header-height-mobile, 60px);
+    padding-top: 0;
+   
+  }
+
+  .hero .container {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0;
+    margin-inline: auto;
+    padding-top: 1.5rem; /* Respiro extra entre o Header e o topo da foto */
+  }
+
+    .hero__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto; /* Elimina qualquer margem lateral assimétrica */
+    gap: 0;
+  }
+
+  .hero__visual {
+    order: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 0;
   }
 
   .hero__image-frame {
-    aspect-ratio: 4 / 3.2;
-    max-height: 300px;
+    width: 100%;
+    /* Libera a altura natural da foto para não cortar cabeça nem busto */
+    aspect-ratio: auto;
+    /* max-height: 300px; */
+    display: flex;
+    justify-content: center;
+  }
+  
+  .hero__image {
+    width: 100%;
+    height: auto;
+    /* max-height: 300px; */
+    object-fit: cover;
+    object-position: center top;
   }
 
+/* 2. CONTEÚDO 100% CENTRALIZADO (TEXTO E BOTÕES) */
   .hero__content {
-    margin-top: -1rem;
-    padding: 0 1.25rem 2rem;
+    order: 2;
+    width: 100%;
+    margin: 1rem auto 0; /* Centraliza o bloco horizontalmente */
+    padding: 0 1.5rem 2.5rem;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza eyebrow, título, subtítulo e botões */
+    text-align: center;
   }
 
   .hero__eyebrow {
@@ -350,30 +409,41 @@
   }
 
   .hero__title {
-    font-size: 1.9rem;
+    /* font-size: 1.9rem; */
+    font-size: clamp(2rem, 5vw, 2.65rem);
     margin-bottom: 1rem;
   }
 
   .hero__subtitle {
     font-size: 0.95rem;
-    line-height: 1.55;
+    margin-inline: auto;
     margin-bottom: 1.5rem;
   }
 
   .hero__actions {
-    flex-direction: column;
-    width: 100%;
+    display: flex;
+    flex-direction: column; /* Empilha um embaixo do outro */
+    width: 100%;            /* Obriga o container dos botões a ocupar 100% do pai */
     gap: 0.75rem;
+    flex-wrap: wrap;       
   }
 
+  /* Seletor universal (> *) garante que funcione mesmo se <Button> renderizar <a> ou <button> */
   .hero__actions > * {
-    width: 100%;
+    display: flex;
+    width: 100%;            /* Estica o botão até as bordas do container */
     justify-content: center;
+    align-items: stretch;
+    box-sizing: border-box; /* Impede que o padding faça o botão vazar para fora da tela */
+    padding: 0;
+    min-height: 50px;
+    padding-block: 0.75rem;
   }
 
   .hero__metrics {
     padding: 1.25rem 1rem;
     gap: 1rem 0.75rem;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
-}
+
