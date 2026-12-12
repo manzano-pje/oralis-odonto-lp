@@ -1,0 +1,4 @@
+.gitignore
+*.zip
+*.git
+node_modules/*

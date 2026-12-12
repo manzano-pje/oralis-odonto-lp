@@ -1,0 +1,141 @@
+.hero .container {
+  max-width: 100%;
+  padding-inline: 0;
+}
+
+.hero {
+  /* Degradê radial de estúdio igual à referência: ponto de luz azul-petróleo atrás da modelo e azul-marinho profundo nas bordas */
+  background:var(--gradient-hero-studio);
+  color: var(--color-text-inverse);
+  /* padding-top: clamp(2.5rem, 5vw, 4rem); */
+  padding-bottom: 0; /* Zera o padding inferior para a foto encostar na barra de métricas */
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin: 0 2rem 0 4rem;
+
+}
+
+.hero__content {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero__eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-accent);
+  margin-bottom: 1.15rem;
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.4vw, 3.65rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--color-text-inverse);
+  margin-bottom: 1.35rem;
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.65;
+  color: rgba(248, 247, 244, 0.78);
+  max-width: 540px;
+  margin-bottom: 2.15rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero__visual {
+  grid-column: 2;
+  width: 100%;
+}
+
+.hero__image-frame {
+  overflow: hidden;
+  position: relative;
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.hero__metrics {
+  /* margin-top: clamp(2.75rem, 5vw, 4rem); */
+  padding: 1.75rem 1rem;
+  border-top: 1px solid rgba(201, 160, 84, 0.25);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.hero__metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hero__metric-value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+  color: var(--color-brand-accent);
+}
+
+.hero__metric-label {
+  font-size: var(--text-xs);
+  color: rgba(248, 247, 244, 0.72);
+  letter-spacing: 0.04em;
+}
+
+/* Mobile: Imagem de Hero SEMPRE no topo antes do texto */
+@media (max-width: 900px) {
+  .hero {
+    padding-top: 1.75rem;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  
+  .hero__visual {
+    grid-row: -1;
+    justify-content: center;
+  }
+
+  .hero__content {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .hero__image-frame {
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .hero__metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}

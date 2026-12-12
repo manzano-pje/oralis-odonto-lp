@@ -1,0 +1,119 @@
+.specialist {
+  padding-block: clamp(4rem, 7vw, 6.5rem);
+  background-color: var(--color-bg-secondary);
+}
+
+.specialist__grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.specialist__frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 3 / 3.8;
+  box-shadow: var(--shadow-card);
+}
+
+.specialist__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.specialist__eyebrow {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-brand-accent-hover);
+  margin-bottom: 0.6rem;
+}
+
+.specialist__name {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  color: var(--color-brand-primary);
+  line-height: 1.15;
+}
+
+.specialist__cro {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-brand-accent-hover);
+  margin-top: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.specialist__bio {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin-bottom: 1.75rem;
+}
+
+.specialist__credentials {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.specialist__cred {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.specialist__cred svg {
+  color: var(--color-brand-accent-hover);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.specialist__cred strong {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-brand-primary);
+}
+
+.specialist__cred span {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.specialist__quote {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--color-brand-accent);
+}
+
+.specialist__quote p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-brand-primary);
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+
+.specialist__signature {
+  display: block;
+  font-family: var(--font-signature);
+  font-style: italic;
+  font-size: 1.85rem;
+  color: var(--color-brand-accent-hover);
+}
+
+@media (max-width: 880px) {
+  .specialist__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .specialist__frame {
+    max-width: 460px;
+  }
+}

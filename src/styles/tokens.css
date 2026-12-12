@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Paleta Cromática - Architectural Dark Luxury */
+  --color-brand-primary: #0D1722;        /* Azul-Marinho Imperial Profundo */
+  --color-brand-primary-light: #172536;  /* Azul-Marinho de Elevação / Inputs */
+  --color-brand-primary-deep: #040608;   /* Azul-Noite Profundo (Barra de Métricas / Borda) */
+  --color-brand-accent: #C9A054;         /* Champanhe Dourado */
+  --color-brand-accent-hover: #B58D42;   /* Dourado Envelhecido */
+
+  /* Fundos e Superfícies */
+  --color-bg-primary: #eee8d7;           /* Off-White Pérola */
+  --color-bg-secondary: #F2EFE9;         /* Areia Suave */
+  --color-surface-card: #FFFFFF;
+  --color-surface-accent-tint: rgba(95, 85, 66, 0.158);
+
+
+  /* Tipografia & Cores de Texto */
+  --color-text-primary: #141E28;         /* Grafite Profundo */
+  --color-text-secondary: #4E5A66;       /* Cinza Ardósia */
+  --color-text-muted: #84919E;           /* Cinza Suave */
+  --color-text-inverse: #F8F7F4;         /* Branco Quente */
+  --color-text-inverse-muted: rgba(248, 247, 244, 0.78);
+
+  /* Filetes e Bordas */
+  --color-border-subtle: rgba(201, 160, 84, 0.28);
+  --color-border-strong: rgba(201, 160, 84, 0.55);
+  --color-divider-line: rgba(20, 30, 40, 0.2);
+
+  /* Fontes */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-signature: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Escala Tipográfica */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+
+  /* Raios e Elevação */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 4px 20px rgba(13, 23, 34, 0.04);
+  --shadow-card: 0 12px 32px rgba(13, 23, 34, 0.06);
+  --shadow-float: 0 18px 42px rgba(13, 23, 34, 0.14);
+  --shadow-block: 6px 6px 12px rgba(13, 23, 34, 0.34);
+  --shadow-cutout: 0 18px 32px rgba(7, 13, 21, 0.48);
+
+  /* Transições */
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Gradientes de Superfície */
+  --gradient-hero-studio: radial-gradient(
+    circle at 74% 48%,
+    var(--color-brand-primary-light) 0%,
+    var(--color-brand-primary) 50%,
+    var(--color-brand-primary-deep) 100%
+  );
+
+}
