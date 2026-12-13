@@ -7,6 +7,14 @@ import { Button } from '../ui/Button';
 import { buildWhatsAppUrl } from '../../hooks/useWhatsAppLink';
 import './BookingSection.css';
 
+interface BookingDay {
+  dayName: string;
+  dateStr: string;
+  fullDate: string;
+}
+
+const timeSlots = ['09:00', '10:30', '11:30', '14:00', '15:30', '17:00'];
+
 export function BookingSection() {
   const { ref, isVisible } = useScrollReveal();
 
@@ -18,21 +26,28 @@ export function BookingSection() {
   const [patientName, setPatientName] = useState<string>('');
   const [patientPhone, setPatientPhone] = useState<string>('');
 
-  const bookingDays = useMemo(() => {
-    const days = [];
+  const bookingDays = useMemo<BookingDay[]>(() => {
+    const days: BookingDay[] = [];
     const current = new Date();
-    if (current.getDay() === 0) current.setDate(current.getDate() + 1);
+    // Inicia sempre a partir do próximo dia para evitar seleção de horários já passados hoje
+    current.setDate(current.getDate() + 1);
 
     while (days.length < 5) {
       const dow = current.getDay();
       if (dow !== 0 && dow !== 6) {
-        const dayName = current.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
-        const dateStr = current.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+        const dayName = current
+          .toLocaleDateString('pt-BR', { weekday: 'short' })
+          .replace('.', '');
+        const dateStr = current.toLocaleDateString('pt-BR', {
+          day: '2-digit',
+          month: '2-digit',
+        });
         const fullDate = current.toLocaleDateString('pt-BR', {
           weekday: 'long',
           day: 'numeric',
           month: 'long',
         });
+
         days.push({
           dayName: dayName.charAt(0).toUpperCase() + dayName.slice(1),
           dateStr,
@@ -41,23 +56,25 @@ export function BookingSection() {
       }
       current.setDate(current.getDate() + 1);
     }
+
     return days;
   }, []);
 
-  const timeSlots = ['09:00', '10:30', '11:30', '14:00', '15:30', '17:00'];
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!patientName.trim() || !selectedTime) return;
 
-    const day = bookingDays[selectedDayIdx];
-    const message = `Olá! Gostaria de solicitar a confirmação da minha pré-reserva pelo site da Oralis:
+    const day = bookingDays[selectedDayIdx] ?? bookingDays[0];
+    if (!day) return;
 
-• Paciente: ${patientName.trim()}
-• Protocolo: ${selectedProcedure}
-• Data Preferencial: ${day.fullDate} (${day.dateStr})
-• Horário Sugerido: ${selectedTime}
-• WhatsApp: ${patientPhone || 'Não informado'}
+    const message = `Olá! Gostaria de confirmar uma pré-reserva de avaliação na Oralis:
+
+• *Paciente:* ${patientName.trim()}
+• *Protocolo:* ${selectedProcedure}
+• *Data Preferencial:* ${day.fullDate} (${day.dateStr})
+• *Janela de Horário:* ${selectedTime}
+• *WhatsApp:* ${patientPhone.trim() || 'Não informado'}
+• *Origem:* Instagram / Agendamento Digital
 
 Este horário está disponível na agenda?`;
 
