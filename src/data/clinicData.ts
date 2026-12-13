@@ -33,8 +33,8 @@ export interface FaqItem {
 export const clinicConfig = {
   brandName: 'ORALIS',
   brandSubtitle: 'ODONTOLOGIA ESTÉTICA',
-  logoUrl: '/images/logo-oralis.png',
-  logofooterUrl: '/images/logo.png',
+  logoUrl: '/images/logo-oralis.webp',
+  logofooterUrl: '/images/logo.webp',
   logoAlt: 'Oralis Odontologia Estética e Reabilitação',
   whatsappNumber: '5511999999999',
   phoneDisplay: '+55 (11) 99999-9999',
@@ -54,7 +54,7 @@ export const heroData = {
     'Odontologia estética de alta performance. Planejamos digitalmente a harmonia do seu sorriso antes mesmo de iniciar o tratamento, unindo precisão 3D e conforto absoluto.',
   primaryCta: 'Agendar Consulta',
   secondaryCta: 'Conhecer Protocolos',
-  imageUrl: '/images/hero.png',
+  imageUrl: '/images/hero.webp',
   imageAlt: 'Paciente sorrindo com naturalidade na Oralis Odontologia Estética',
 };
 
@@ -76,7 +76,7 @@ export const protocolsData: ProtocolItem[] = [
     summary:
       'Restauração milimétrica da harmonia facial, proporção e microtextura do esmalte natural com fragmentos cerâmicos confeccionados em laboratório próprio.',
     clinicalNote: 'Caso Clínico 01 • Restauração Cerâmica Minimamente Invasiva',
-    imageUrl: '/images/caso-01-lentes.jpg',
+    imageUrl: '/images/caso-01-lentes.webp',
     duration: '2 a 3 sessões',
     recovery: 'Imediata • Sem repouso',
   },
@@ -89,7 +89,7 @@ export const protocolsData: ProtocolItem[] = [
     summary:
       'Planejamento tomográfico tridimensional que permite a instalação de implantes e coroas cerâmicas personalizadas com conforto pós-operatório superior.',
     clinicalNote: 'Caso Clínico 02 • Reabilitação Unitária Guiada por Tomografia 3D',
-    imageUrl: '/images/caso-02-implantes.jpg',
+    imageUrl: '/images/caso-02-implantes.webp',
     duration: 'Planejamento + 1 sessão',
     recovery: '24 a 48 horas',
   },
@@ -102,7 +102,7 @@ export const protocolsData: ProtocolItem[] = [
     summary:
       'Nivelamento do arco dentário por meio de escaneamento intraoral 3D, oferecendo discrição absoluta e visualização prévia de cada estágio do sorriso.',
     clinicalNote: 'Caso Clínico 03 • Alinhamento Ortodôntico Digital e Harmonia de Arco',
-    imageUrl: '/images/caso-03-alinhadores.jpg',
+    imageUrl: '/images/caso-03-alinhadores.webp',
     duration: '6 a 12 meses',
     recovery: 'Uso contínuo e confortável',
   },
@@ -115,7 +115,7 @@ export const protocolsData: ProtocolItem[] = [
     summary:
       'Protocolo multidisciplinar para restabelecimento da dimensão vertical, função mastigatória e rejuvenescimento do suporte labial.',
     clinicalNote: 'Caso Clínico 04 • Reabilitação Oral Completa e Proporção Facial',
-    imageUrl: '/images/caso-04-reabilitacao.jpg',
+    imageUrl: '/images/caso-04-reabilitacao.webp',
     duration: 'Cronograma sob medida',
     recovery: 'Acompanhamento assistido',
   },
@@ -155,7 +155,7 @@ export const specialistData = {
   quote:
     '“A naturalidade é a máxima expressão da precisão. Cada sorriso é único, planejado digitalmente para refletir a essência e a harmonia facial de cada paciente.”',
   signature: 'Helena Martins',
-  imageUrl: '/images/especialista.jpg',
+  imageUrl: '/images/especialista.webp',
 };
 
 export const testimonialsData: TestimonialItem[] = [
