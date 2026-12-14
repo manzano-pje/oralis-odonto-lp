@@ -4,6 +4,7 @@
 .protocols {
   padding-block: clamp(4rem, 7vw, 6.5rem);
   background-color: var(--color-bg-primary);
+  
 }
 
 .protocols__grid {
@@ -198,6 +199,9 @@
    1. TABLETS LANDSCAPE & NOTEBOOKS COMPACTOS (769px a 1024px)
    ========================================================================== */
 @media (min-width: 769px) and (max-width: 1024px) {
+  .protocols{
+    scroll-margin-top: 78px;
+  }
   .protocols__grid {
     grid-template-columns: 1.1fr 0.9fr;
     gap: 2rem;
@@ -219,6 +223,9 @@
    2. TABLETS RETRATO & MOBILES GRANDES (481px a 768px)
    ========================================================================== */
 @media (max-width: 768px) {
+  .protocols{
+    scroll-margin-top: 78px;
+  }
   .protocols__grid {
     grid-template-columns: 1fr;
     gap: 0;
@@ -265,6 +272,7 @@
 @media (max-width: 480px) {
   .protocols {
     padding-block: 3.25rem;
+    scroll-margin-top: 78px;
   }
 
   .protocols__item {

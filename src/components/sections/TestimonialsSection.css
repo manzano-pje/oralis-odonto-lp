@@ -1,6 +1,7 @@
 .testimonials {
   padding-block: clamp(4rem, 7vw, 6rem);
   background-color: var(--color-bg-primary);
+  scroll-margin-top: 78px;
 }
 
 .testimonials__grid {

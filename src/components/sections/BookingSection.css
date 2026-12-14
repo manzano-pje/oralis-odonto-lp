@@ -2,6 +2,7 @@
   padding-block: clamp(4rem, 7vw, 6.5rem);
   background-color: var(--color-brand-primary);
   color: var(--color-text-inverse);
+  scroll-margin-top: 78px;
 }
 
 .booking__panel {

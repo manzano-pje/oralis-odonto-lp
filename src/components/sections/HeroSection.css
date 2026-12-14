@@ -1,6 +1,7 @@
 .hero .container {
   max-width: 100%;
   padding-inline: 0;
+   scroll-margin-top: var(--header-height, 76px);
 }
 
 .hero {
@@ -202,6 +203,7 @@
     /* Zera o espaçamento duplicado. Se ainda colar no header, ajuste apenas este valor (ex: 1rem) */
     padding-top: 0;
     margin-top: 0;
+      scroll-margin-top: var(--header-height, 76px);
   }
 
   .hero .container {
@@ -308,6 +310,7 @@
    3.1 AJUSTE FINO DE BOTÕES (481px a 580px)
    ========================================================================== */
 @media (min-width: 481px) and (max-width: 580px) {
+  
   .hero__actions {
     gap: 0.6rem;
   }
@@ -327,6 +330,9 @@
    ========================================================================== */
 @media (min-width: 481px) and (max-width: 675px) {
 
+  .hero{
+      scroll-margin-top: var(--header-height, 76px);
+  }
   .hero__metrics {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -344,6 +350,7 @@
   .hero {
     /* Caso o header encolha ligeiramente em telas muito pequenas */
     padding-top: 0;
+      scroll-margin-top: var(--header-height, 76px);
    
   }
 
