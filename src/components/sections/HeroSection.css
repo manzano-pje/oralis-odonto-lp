@@ -9,7 +9,7 @@
   background:var(--gradient-hero-studio);
   color: var(--color-text-inverse);
   padding-top: clamp(2.5rem, 5vw, 4rem);
-  padding-bottom: 0; /* Zera o padding inferior para a foto encostar na barra de métricas */
+  padding-bottom: 0;
   position: relative;
   overflow: hidden;
 }
@@ -79,36 +79,6 @@
   object-fit: cover;
   object-position: center top;
 }
-
-.hero__metrics {
-  /* margin-top: clamp(2.75rem, 5vw, 4rem); */
-  padding: 1.75rem 1rem;
-  border-top: 1px solid rgba(201, 160, 84, 0.25);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
-  text-align: center;
-}
-
-.hero__metric-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.hero__metric-value {
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  font-weight: 600;
-  color: var(--color-brand-accent);
-}
-
-.hero__metric-label {
-  font-size: var(--text-xs);
-  color: rgba(248, 247, 244, 0.72);
-  letter-spacing: 0.04em;
-}
-
 
 /* ==========================================================================
    2. TABLETS LANDSCAPE & NOTEBOOKS COMPACTOS (769px a 1024px)
@@ -184,10 +154,6 @@
     object-position: center 15%;
   }
 
-  .hero__metrics {
-    padding: 1.5rem 1.75rem;
-    gap: 1rem;
-  }
 }
 
 
@@ -296,14 +262,6 @@
     gap: 0.85rem;
   }
 
-  /* Métricas centralizadas */
-  .hero__metrics {
-    width: 100%;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 1.5rem;
-    gap: 1.25rem 1rem;
-    text-align: center;
-  }
 }
 
 /* ==========================================================================
@@ -324,20 +282,6 @@
     justify-content: center;
   }
 }
-
-/* ==========================================================================
-   3.2 AJUSTE FINO DE METRICAS (481px a 675px)
-   ========================================================================== */
-@media (min-width: 481px) and (max-width: 675px) {
-
-  .hero{
-      scroll-margin-top: var(--header-height, 76px);
-  }
-  .hero__metrics {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-    
 
 /* ==========================================================================
    4. MOBILES PEQUENOS (≤ 480px - iPhone SE, Galaxy S, etc.)
@@ -447,10 +391,5 @@
     padding-block: 0.75rem;
   }
 
-  .hero__metrics {
-    padding: 1.25rem 1rem;
-    gap: 1rem 0.75rem;
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 

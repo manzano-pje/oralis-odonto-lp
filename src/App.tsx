@@ -6,6 +6,7 @@ import { ProtocolsSection } from './components/sections/ProtocolsSection';
 import { SpecialistSection } from './components/sections/SpecialistSection';
 import { TestimonialsSection } from './components/sections/TestimonialsSection';
 import { BookingSection } from './components/sections/BookingSection';
+import { FloatingScheduleButton } from './components/ui/FloatingScheduleButton';
 
 
 export function App() {
@@ -20,7 +21,7 @@ export function App() {
         <BookingSection />
       </main>
       <Footer />
-  
+      <FloatingScheduleButton />
     </>
   );
 }
