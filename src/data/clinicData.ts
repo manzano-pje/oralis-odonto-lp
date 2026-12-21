@@ -189,21 +189,21 @@ export const specialistData = {
 export const testimonialsData: TestimonialItem[] = [
   {
     id: 't1',
-    patientName: 'Mariana S.',
+    patientName: 'Mariana Silva',
     procedure: 'Lentes de Porcelana',
     quote:
       'O resultado ficou incrivelmente natural. Ninguém diz que coloquei lentes, apenas elogiam como meu sorriso está iluminado e harmônico. Atendimento impecável.',
   },
   {
     id: 't2',
-    patientName: 'Dr. Rafael T.',
+    patientName: 'Rafael Torres',
     procedure: 'Implantes 3D',
     quote:
       'Fiz todo o procedimento com sedação consciente e cirurgia guiada. Zero dor no pós-operatório e um nível de precisão técnica que me surpreendeu.',
   },
   {
     id: 't3',
-    patientName: 'Camila M.',
+    patientName: 'Camila Miranda.',
     procedure: 'Alinhamento Invisível',
     quote:
       'O escaneamento 3D me mostrou exatamente como ficaria meu sorriso antes mesmo de começar. Todo o processo foi discreto, pontual e acolhedor.',

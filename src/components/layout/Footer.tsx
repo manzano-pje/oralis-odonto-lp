@@ -40,7 +40,7 @@ export function Footer() {
                 <Instagram size={15} />
                 <a
                   className="site-footer__link"
-                  href={clinicConfig.instagramUrl}
+                  href="#"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
