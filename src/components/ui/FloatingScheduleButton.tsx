@@ -1,22 +1,19 @@
 import React from 'react';
-import { Calendar } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
+import { buildWhatsAppUrl } from '../../hooks/useWhatsAppLink';
 import './FloatingScheduleButton.css';
 
 export function FloatingScheduleButton() {
-  const handleScrollToBooking = () => {
-    const el = document.getElementById('agendamento');
-    el?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <button
-      type="button"
-      onClick={handleScrollToBooking}
+    <a
+      href={buildWhatsAppUrl()}
       className="floating-cta"
-      aria-label="Agende seu Horário"
+      aria-label="Agende pelo WhatsApp"
+      target="_blank"
+      rel="noopener noreferrer"
     >
-      <Calendar size={16} />
-      <span>Agende seu Horário</span>
-    </button>
+      <MessageCircle size={16} />
+      <span>Agende pelo WhatsApp</span>
+    </a>
   );
 }

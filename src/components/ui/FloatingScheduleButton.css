@@ -7,8 +7,8 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.85rem 1.35rem;
-  background-color: var(--color-brand-accent);
-  color: var(--color-brand-primary);
+  background-color: #1b8f55;
+  color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: var(--radius-pill);
   font-size: var(--text-xs);
@@ -20,7 +20,7 @@
 }
 
 .floating-cta:hover {
-  background-color: var(--color-brand-accent-hover);
+  background-color: #167747;
   transform: translateY(-2px);
 }
 

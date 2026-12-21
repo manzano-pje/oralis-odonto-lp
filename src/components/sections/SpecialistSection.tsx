@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, Award } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import { specialistData } from '../../data/clinicData';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import './SpecialistSection.css';
@@ -37,13 +37,6 @@ export function SpecialistSection() {
                 <div>
                   <strong>{specialistData.role}</strong>
                   <span>{specialistData.institution}</span>
-                </div>
-              </div>
-              <div className="specialist__cred">
-                <Award size={19} />
-                <div>
-                  <strong>{specialistData.stats}</strong>
-                  <span>Reabilitação estética minimamente invasiva</span>
                 </div>
               </div>
             </div>

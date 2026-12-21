@@ -2,6 +2,7 @@
   padding-block: clamp(4rem, 7vw, 6.5rem);
   background-color: var(--color-brand-primary);
   color: var(--color-text-inverse);
+  scroll-margin-top: 78px;
 }
 
 .booking__panel {
@@ -94,7 +95,7 @@
 
 .booking__inputs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 1rem;
 }
 
@@ -113,7 +114,4 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .booking__inputs {
-    grid-template-columns: 1fr;
-  }
 }

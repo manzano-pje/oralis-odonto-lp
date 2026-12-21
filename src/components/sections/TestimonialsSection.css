@@ -1,6 +1,7 @@
 .testimonials {
   padding-block: clamp(4rem, 7vw, 6rem);
   background-color: var(--color-bg-primary);
+  scroll-margin-top: 78px;
 }
 
 .testimonials__grid {
@@ -20,11 +21,6 @@
   box-shadow: var(--shadow-soft);
 }
 
-.testimonials__stars {
-  display: flex;
-  gap: 0.2rem;
-}
-
 .testimonials__author {
   font-size: var(--text-sm);
   color: var(--color-brand-primary);
@@ -41,21 +37,6 @@
   color: var(--color-text-secondary);
   line-height: 1.65;
   flex: 1;
-}
-
-.testimonials__verified {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--color-text-muted);
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--color-divider-line);
-}
-
-.testimonials__verified svg {
-  color: var(--color-brand-accent);
 }
 
 @media (max-width: 880px) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Calendar, ArrowRight } from 'lucide-react';
-import { heroData, authorityMetrics } from '../../data/clinicData';
+import { heroData } from '../../data/clinicData';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { Button } from '../ui/Button';
 import './HeroSection.css';
@@ -48,15 +48,6 @@ export function HeroSection() {
               />
             </div>
           </div>
-        </div>
-
-        <div className="hero__metrics">
-          {authorityMetrics.map((metric, idx) => (
-            <div key={idx} className="hero__metric-item">
-              <span className="hero__metric-value">{metric.value}</span>
-              <span className="hero__metric-label">{metric.label}</span>
-            </div>
-          ))}
         </div>
       </div>
     </section>

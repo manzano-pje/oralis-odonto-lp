@@ -1,6 +1,7 @@
 import React from 'react';
 import { Phone, Mail, MapPin, Clock, Instagram } from 'lucide-react';
 import { clinicConfig } from '../../data/clinicData';
+import { formatClinicHours } from '../../utils/bookingCalendar';
 import './Footer.css';
 
 export function Footer() {
@@ -25,15 +26,26 @@ export function Footer() {
             <ul className="site-footer__list">
               <li className="site-footer__item">
                 <Phone size={15} />
-                <span>{clinicConfig.phoneDisplay}</span>
+                <a className="site-footer__link" href={`tel:+${clinicConfig.whatsappNumber}`}>
+                  {clinicConfig.phoneDisplay}
+                </a>
               </li>
               <li className="site-footer__item">
                 <Mail size={15} />
-                <span>{clinicConfig.email}</span>
+                <a className="site-footer__link" href={`mailto:${clinicConfig.email}`}>
+                  {clinicConfig.email}
+                </a>
               </li>
               <li className="site-footer__item">
                 <Instagram size={15} />
-                <span>{clinicConfig.instagramHandle}</span>
+                <a
+                  className="site-footer__link"
+                  href={clinicConfig.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {clinicConfig.instagramHandle}
+                </a>
               </li>
             </ul>
           </div>
@@ -43,11 +55,20 @@ export function Footer() {
             <ul className="site-footer__list">
               <li className="site-footer__item">
                 <MapPin size={15} />
-                <span>{clinicConfig.address}</span>
+                <a
+                  className="site-footer__link"
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    clinicConfig.address
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {clinicConfig.address} · Como chegar
+                </a>
               </li>
               <li className="site-footer__item">
                 <Clock size={15} />
-                <span>{clinicConfig.hours}</span>
+                <span>{formatClinicHours(clinicConfig.bookingSchedule)}</span>
               </li>
             </ul>
           </div>
